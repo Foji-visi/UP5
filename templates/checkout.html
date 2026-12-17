@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Оформление заказа{% endblock %}
+{% block content %}
+<h1>Оформление заказа</h1>
+<form class="two" method="post">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <div class="fields">
+    <fieldset id="f-method"><legend>Способ получения</legend>
+      <label class="opt"><input type="radio" name="method" value="courier" checked> Доставка курьером, {{ s.delivery|money if s.delivery else 'бесплатно' }}</label>
+      <label class="opt"><input type="radio" name="method" value="pickup"> Самовывоз, бесплатно</label></fieldset>
+    <label id="f-address">Адрес доставки<input name="address" autocomplete="street-address" placeholder="Улица, дом, квартира"></label>
+    <label id="f-date">Дата получения<input type="date" name="delivery_date" min="{{ s.min_date }}" value="{{ s.min_date }}" required>
+      <span class="muted">Не раньше {{ s.min_date|rudate }}</span></label>
+    <fieldset id="f-payment"><legend>Оплата</legend>
+      <label class="opt"><input type="radio" name="payment" value="cash" checked> При получении</label>
+      <label class="opt"><input type="radio" name="payment" value="online"> Картой онлайн</label></fieldset>
+  </div>
+  <aside class="panel">
+    <div id="t-courier">{% with t = s %}{% include '_totals.html' %}{% endwith %}</div>
+    <div id="t-pickup" hidden>{% with t = pickup %}{% include '_totals.html' %}{% endwith %}</div>
+    <button id="submit">Подтвердить заказ</button>
+  </aside>
+</form>
+<script>
+  for (const radio of document.querySelectorAll('[name=method]')) radio.addEventListener('change', () => {
+    const pickup = document.querySelector('[value=pickup]').checked;
+    document.getElementById('f-address').hidden = pickup;
+    document.getElementById('t-pickup').hidden = !pickup;
+    document.getElementById('t-courier').hidden = pickup;
+  });
+</script>
+{% endblock %}

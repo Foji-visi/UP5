@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Заказ № {{ o.id }}{% endblock %}
+{% block content %}
+<h1>Заказ № {{ o.id }}</h1>
+{% if o.status == 'Отменён' %}<p class="st s7" id="status">Отменён</p>{% else %}
+<ol class="steps" id="status">{% for s in steps %}<li class="{{ 'done' if loop.index0 < steps.index(o.status) else 'now' if s == o.status }}">{{ s }}</li>{% endfor %}</ol>{% endif %}
+<div class="two">
+  <table class="list"><thead><tr><th>Товар</th><th>Количество</th><th class="r">Сумма</th></tr></thead>
+  {% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.quantity|qty }} {{ i.unit }}</td><td class="r">{{ (i.price * i.quantity)|round|int|money }}</td></tr>{% endfor %}</table>
+  <aside class="panel">
+    <dl class="totals"><dt>Получение</dt><dd>{{ o.delivery_date|rudate }}</dd>
+      <dt>{{ 'Адрес' if o.delivery_method == 'courier' else 'Способ' }}</dt><dd>{{ o.address if o.delivery_method == 'courier' else 'самовывоз' }}</dd>
+      <dt>Оплата</dt><dd>{{ 'оплачен' if o.is_paid else 'при получении' if o.payment_method == 'cash' else 'не оплачен' }}</dd></dl>
+    {% with t = {'subtotal': o.subtotal, 'discount': o.discount, 'delivery': o.delivery_cost, 'total': o.total} %}{% include '_totals.html' %}{% endwith %}
+    {% if o.payment_method == 'online' and not o.is_paid and o.status != 'Отменён' %}<a class="btn" href="{{ url_for('pay', order_id=o.id) }}">Оплатить</a>{% endif %}
+    {% if o.status == 'Новый' %}<form method="post" action="{{ url_for('order_cancel', order_id=o.id) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="{{ request.path }}">
+      <button id="cancel" class="ghost wide">Отменить заказ</button></form>{% endif %}
+  </aside>
+</div>
+{% endblock %}

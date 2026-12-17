@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<div class="product">
+  <div class="pic big c{{ p.category_id }}"><img src="{{ url_for('static', filename='img/' ~ p.image ~ '.svg') }}" alt=""></div>
+  <div>
+    <h1>{{ p.name }}</h1>
+    <p>{{ p.description }}</p>
+    <p class="muted">Состав: {{ p.composition }}.</p>
+    <p class="price xl">{{ p.price|money }}{% if p.unit == 'кг' %} за 1 кг{% endif %}</p>
+    <p class="muted">В наличии: {{ p.stock|qty }} {{ p.unit }}{% if p.lead_days %}. Срок изготовления: {{ p.lead_days }} дня{% endif %}</p>
+    <form class="buy" method="post" action="{{ url_for('cart_add', product_id=p.id) }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="{{ request.path }}">
+      <label>{{ 'Вес, кг' if p.unit == 'кг' else 'Количество, шт' }}
+        <input id="quantity" type="number" name="quantity" {% if p.unit == 'кг' %}value="0.5" min="0.1" step="0.1"{% else %}value="1" min="1" step="1"{% endif %}></label>
+      <button id="add">В корзину</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

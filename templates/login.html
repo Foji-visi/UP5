@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<form class="narrow fields" method="post"><h1>Вход</h1><input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Электронная почта<input type="email" name="email" autocomplete="email" required></label>
+  <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+  <button id="submit">Войти</button>
+  <p>Впервые у нас? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p></form>
+{% endblock %}

@@ -1,0 +1,6 @@
+<dl class="totals">
+  <dt>Товары</dt><dd>{{ t.subtotal|money }}</dd>
+  {% if t.discount %}<dt>Скидка{% if t.percent %} {{ t.percent }} %{% endif %}</dt><dd>−{{ t.discount|money }}</dd>{% endif %}
+  <dt>Доставка</dt><dd>{{ t.delivery|money if t.delivery else 'бесплатно' }}</dd>
+  <dt class="sum">Итого</dt><dd class="sum">{{ t.total|money }}</dd>
+</dl>

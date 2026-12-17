@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+{% if not s.lines %}<p>В корзине пока пусто. <a href="{{ url_for('catalog') }}">Перейти в каталог</a></p>{% else %}
+<div class="two">
+  <table class="list">
+    <thead><tr><th>Товар</th><th>Количество</th><th class="r">Сумма</th><th></th></tr></thead>
+    {% for l in s.lines %}
+    <tr>
+      <td><a href="{{ url_for('product', product_id=l.product.id) }}">{{ l.product.name }}</a><br><span class="muted">{{ l.product.price|money }} за 1 {{ l.product.unit }}</span></td>
+      <td><form class="inline" method="post" action="{{ url_for('cart_update', product_id=l.product.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="{{ url_for('cart') }}">
+        <input type="number" name="quantity" value="{{ l.quantity }}" aria-label="Количество" {% if l.product.unit == 'кг' %}min="0.1" step="0.1"{% else %}min="1" step="1"{% endif %} onchange="this.form.submit()"> {{ l.product.unit }}</form></td>
+      <td class="r"><b>{{ l.sum|money }}</b></td>
+      <td class="r"><form method="post" action="{{ url_for('cart_update', product_id=l.product.id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" name="action" value="remove">Убрать</button></form></td>
+    </tr>{% endfor %}
+  </table>
+  <aside class="panel">
+    <form class="promo" method="post" action="{{ url_for('cart_promo') }}">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="{{ url_for('cart') }}">
+      <label>Промокод<input name="code" value="{{ s.promo.code if s.promo else '' }}"></label><button class="ghost">Применить</button>
+    </form>
+    {% with t = s %}{% include '_totals.html' %}{% endwith %}
+    <a id="to-checkout" class="btn" href="{{ url_for('checkout') }}">Оформить заказ</a>
+  </aside>
+</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+@font-face { font-family: Shop; src: url(fonts/shop.ttf); font-weight: 100 900; }
+:root { --ink: #2c1a20; --muted: #75656a; --line: #e6dde0; --berry: #a8174a; --berry-dark: #85103a; --mint: #e2efe4; --rose: #fae3e9; --lemon: #fbf0cd; --sky: #e1eaf6; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.5 Shop, "Segoe UI", sans-serif; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--berry); }
+h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 18px; font-weight: 800; }
+h2 { font-size: 22px; margin: 36px 0 12px; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 72px; flex-wrap: wrap; }
+.logo { font-size: 22px; font-weight: 900; text-decoration: none; }
+.search { display: flex; flex: 1; min-width: 220px; gap: 8px; }
+nav { display: flex; align-items: center; gap: 20px; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover, .name:hover { color: var(--berry); }
+.cart { font-weight: 700; }
+.cart b { display: inline-block; min-width: 24px; padding: 0 7px; border-radius: 12px; background: var(--berry); color: #fff; text-align: center; font-size: 14px; line-height: 24px; }
+input:not([type=radio]) { font: inherit; width: 100%; padding: 9px 12px; border: 1px solid #b9a9ae; border-radius: 8px; background: #fff; color: inherit; }
+input[type=radio] { accent-color: var(--berry); width: 18px; height: 18px; margin: 0; }
+button, .btn { font: inherit; font-weight: 700; padding: 10px 20px; border: 1px solid var(--berry); border-radius: 8px; background: var(--berry); color: #fff; cursor: pointer; text-decoration: none; text-align: center; white-space: nowrap; }
+button:hover, .btn:hover { background: var(--berry-dark); }
+:focus-visible { outline: 3px solid #f0a9c0; outline-offset: 2px; }
+.small { padding: 6px 14px; font-size: 15px; }
+.ghost { background: #fff; color: var(--berry); }
+.ghost:hover { background: var(--rose); }
+.link { border: 0; padding: 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; }
+.link:hover { background: none; color: var(--berry); }
+.muted { color: var(--muted); font-size: 14px; }
+.flash { margin: 18px 0 0; padding: 12px 16px; border-radius: 8px; background: var(--mint); }
+.flash.error { background: var(--rose); color: #7a0d33; }
+.flash.info { background: var(--sky); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.chips a { padding: 7px 16px; border-radius: 20px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.chips .on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 20px; padding-bottom: 48px; }
+.card { display: flex; flex-direction: column; gap: 8px; }
+.pic { display: grid; place-items: center; height: 168px; border-radius: 12px; }
+.pic img { width: 190px; height: 142px; }
+.pic.big { height: 340px; } .pic.big img { width: 360px; height: 270px; }
+.c1 { background: var(--rose); } .c2 { background: var(--mint); } .c3 { background: var(--lemon); } .c4 { background: var(--sky); }
+.name { color: var(--ink); text-decoration: none; flex: 1; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.price { font-weight: 800; font-size: 18px; } .price.xl { font-size: 28px; margin: 18px 0 4px; }
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px 0; } .product h1 { margin-top: 0; }
+.buy { display: flex; align-items: flex-end; gap: 12px; margin-top: 20px; } .buy label { width: 150px; }
+label { display: block; font-weight: 600; font-size: 15px; } label input:not([type=radio]) { margin-top: 5px; font-weight: 400; font-size: 16px; } label .muted { font-weight: 400; }
+.two { display: grid; grid-template-columns: 1fr 330px; gap: 36px; align-items: start; padding-bottom: 48px; }
+.panel { border: 1px solid var(--line); border-radius: 12px; padding: 20px; } .panel > .btn, .panel button#submit, .wide { display: block; width: 100%; } .panel form + * { margin-top: 16px; } .panel > .btn + form { margin-top: 10px; }
+.promo { display: flex; gap: 8px; align-items: flex-end; } .promo label { flex: 1; }
+.totals { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 18px; } .totals dd { margin: 0; text-align: right; } .totals .sum { font-weight: 800; font-size: 20px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; } .totals dt.sum { margin-right: -16px; }
+.list { width: 100%; border-collapse: collapse; } .list th { text-align: left; color: var(--muted); font-size: 14px; font-weight: 600; } .list th, .list td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); } .list .r { text-align: right; } .list input[type=number] { width: 90px; }
+.inline { display: inline-block; }
+.fields { display: grid; gap: 18px; } .narrow { max-width: 420px; margin: 0 auto; padding-bottom: 48px; } .narrow h1 { margin-bottom: 0; }
+fieldset { border: 0; margin: 0; padding: 0; } legend { font-weight: 600; font-size: 15px; padding: 0 0 4px; } .opt { display: flex; align-items: center; gap: 10px; font-weight: 400; font-size: 16px; padding: 4px 0; }
+.st { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 14px; font-size: 14px; font-weight: 600; background: var(--lemon); } .s5 { background: var(--sky); } .s7 { background: #ece7e9; } .s9 { background: var(--lemon); } .s18 { background: var(--rose); } .s9.done { background: var(--mint); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; list-style: none; padding: 0; margin: 0 0 24px; } .steps li { border-top: 5px solid var(--line); padding-top: 8px; color: var(--muted); } .steps .done { border-color: #7fb78a; color: var(--ink); } .steps .now { border-color: var(--berry); color: var(--ink); font-weight: 700; }
+@media (max-width: 760px) { .two, .product { grid-template-columns: 1fr; } .top .wrap { padding-top: 12px; padding-bottom: 12px; gap: 12px 20px; } .list { display: block; overflow-x: auto; } }
+.panel > .totals:last-child { margin-bottom: 0; }
+p.st { margin-bottom: 20px; }
